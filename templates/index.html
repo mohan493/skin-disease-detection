@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Primary Meta Tags -->
+    <title>Skin Disease Classifier - AI Powered Diagnosis</title>
+    <meta name="title" content="Skin Disease Classifier - AI Powered Diagnosis">
+    <meta name="description"
+        content="AI-powered skin disease detection tool. Upload an image to identify skin conditions including psoriasis, ringworm, acne, and normal skin using advanced deep learning.">
+    <meta name="keywords"
+        content="skin disease, AI diagnosis, dermatology, skin condition, psoriasis, ringworm, acne, machine learning">
+    <meta name="author" content="Skin Disease Classifier">
+
+    <!-- Mobile Optimization -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Skin Classifier">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="msapplication-navbutton-color" content="#667eea">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Skin Disease Classifier - AI Powered Diagnosis">
+    <meta property="og:description"
+        content="AI-powered skin disease detection using advanced deep learning technology.">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Skin Disease Classifier">
+    <meta name="twitter:description"
+        content="AI-powered skin disease detection using advanced deep learning technology.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Skin Disease Classifier</h1>
+            <p class="subtitle">AI-Powered Skin Condition Analysis</p>
+        </header>
+
+        <div class="info-banner">
+            <p><strong>⚕️ Medical Disclaimer:</strong> This tool provides AI-based predictions for educational purposes.
+                Always consult a qualified dermatologist for proper diagnosis and treatment.</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="upload-options">
+                    <div class="upload-box" id="uploadBox">
+                        <div class="upload-icon">📁</div>
+                        <h3>Upload Image</h3>
+                        <p>Click to browse or drag and drop</p>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                    </div>
+                    <div class="upload-box camera-box" id="cameraBox">
+                        <div class="upload-icon">📸</div>
+                        <h3>Take Photo</h3>
+                        <p>Use your camera directly</p>
+                    </div>
+                </div>
+                <div class="image-preview" id="imagePreview" style="display: none;">
+                    <img id="previewImg" src="" alt="Preview">
+                    <button class="btn-secondary" id="changeImageBtn">Change Image</button>
+                </div>
+            </div>
+
+            <!-- Camera Modal -->
+            <div class="camera-modal" id="cameraModal" style="display: none;">
+                <div class="camera-container">
+                    <div class="camera-header">
+                        <h3>📸 Take Photo</h3>
+                        <button class="close-btn" id="closeCameraBtn">✕</button>
+                    </div>
+                    <div class="camera-view">
+                        <video id="cameraVideo" autoplay playsinline></video>
+                        <canvas id="cameraCanvas" style="display: none;"></canvas>
+                        <div class="camera-overlay">
+                            <div class="focus-frame"></div>
+                        </div>
+                    </div>
+                    <div class="camera-controls">
+                        <button class="camera-btn switch-btn" id="switchCameraBtn" title="Switch Camera">
+                            🔄
+                        </button>
+                        <button class="camera-btn capture-btn" id="captureBtn">
+                            <span class="capture-ring"></span>
+                        </button>
+                        <button class="camera-btn flash-btn" id="flashBtn" title="Toggle Flash" style="opacity: 0.5;">
+                            ⚡
+                        </button>
+                    </div>
+                    <div class="camera-info">
+                        <p>Position the affected skin area within the frame</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn-primary" id="analyzeBtn" disabled>
+                    <span class="btn-text">Analyze Image</span>
+                    <span class="loader" style="display: none;"></span>
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>📊 Analysis Results</h2>
+
+                <div class="prediction-card">
+                    <div class="prediction-header">
+                        <h3>Diagnosis</h3>
+                        <span class="confidence-badge" id="confidenceBadge">0%</span>
+                    </div>
+                    <div class="prediction-result" id="predictionResult">-</div>
+                </div>
+
+                <div class="probabilities-card">
+                    <h3>Probability Distribution</h3>
+                    <div id="probabilitiesList"></div>
+                </div>
+
+                <div class="tips-card">
+                    <h3>💡 Recommendations & Tips</h3>
+                    <ul id="tipsList"></ul>
+                </div>
+            </div>
+
+            <!-- Guidelines Section -->
+            <div class="guidelines-section">
+                <h2>📋 Usage Guidelines</h2>
+                <div class="guidelines-grid">
+                    <div class="guideline-card">
+                        <div class="guideline-icon">📷</div>
+                        <h4>Good Image Quality</h4>
+                        <p>Use clear, well-lit photos focused on the affected area</p>
+                    </div>
+                    <div class="guideline-card">
+                        <div class="guideline-icon">🎯</div>
+                        <h4>Close-Up View</h4>
+                        <p>Capture the skin condition up close for better accuracy</p>
+                    </div>
+                    <div class="guideline-card">
+                        <div class="guideline-icon">💡</div>
+                        <h4>Natural Lighting</h4>
+                        <p>Avoid flash or harsh shadows for accurate detection</p>
+                    </div>
+                    <div class="guideline-card">
+                        <div class="guideline-icon">🔍</div>
+                        <h4>Clean Background</h4>
+                        <p>Focus only on the skin area without distractions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conditions Info -->
+            <div class="conditions-section">
+                <h2>🏷️ Detectable Conditions</h2>
+                <div class="conditions-grid">
+                    <div class="condition-card normal">
+                        <h4>Normal Skin</h4>
+                        <p>Healthy skin without visible conditions</p>
+                    </div>
+                    <div class="condition-card psoriasis">
+                        <h4>Psoriasis</h4>
+                        <p>Chronic autoimmune skin condition with scaling</p>
+                    </div>
+                    <div class="condition-card ringworm">
+                        <h4>Ringworm</h4>
+                        <p>Fungal infection causing ring-shaped rashes</p>
+                    </div>
+                    <div class="condition-card acne">
+                        <h4>Acne</h4>
+                        <p>Common skin condition with pimples and inflammation</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Treatment & Contact Section -->
+            <div class="treatment-section">
+                <h2>🩺 Treatment & Medical Assistance</h2>
+                <p class="section-subtitle">Connect with qualified dermatologists and find nearby medical facilities</p>
+
+                <!-- Location Detection -->
+                <div class="location-detection-section">
+                    <div class="location-card">
+                        <div class="location-card-icon">�</div>
+                        <div class="location-card-content">
+                            <h4>Find Doctors & Hospitals Near You</h4>
+                            <p>We'll detect your location to show the nearest dermatologists and hospitals</p>
+                        </div>
+                        <button class="btn-detect-location" id="detectLocationBtn">
+                            <span class="btn-icon">�</span>
+                            <span class="btn-text">Detect My Location</span>
+                            <span class="location-loader" style="display: none;"></span>
+                        </button>
+                    </div>
+                    <div class="detected-location" id="detectedLocation" style="display: none;">
+                        <span class="location-pin">�</span>
+                        <span class="location-name" id="locationName">Detecting...</span>
+                        <button class="btn-refresh-location" id="refreshLocationBtn"
+                            title="Refresh Location">🔄</button>
+                    </div>
+                </div>
+
+                <!-- Contact Doctors Section (Dynamic) -->
+                <div class="doctors-section" id="doctorsSection" style="display: none;">
+                    <h3>👨‍⚕️ Dermatologists Near You</h3>
+                    <div class="doctors-grid" id="doctorsGrid">
+                        <!-- Doctors will be dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Nearby Hospitals Section (Dynamic) -->
+                <div class="hospitals-section" id="hospitalsSection" style="display: none;">
+                    <h3>🏥 Hospitals & Clinics Near You</h3>
+                    <div class="hospitals-list" id="hospitalsList">
+                        <!-- Hospitals will be dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Placeholder when location not detected -->
+                <div class="location-placeholder-section" id="locationPlaceholder">
+                    <div class="placeholder-card">
+                        <div class="placeholder-icon">🏥</div>
+                        <h4>Location Required</h4>
+                        <p>Click "Detect My Location" above to find doctors and hospitals near you</p>
+                    </div>
+                </div>
+
+                <!-- Emergency Section -->
+                <div class="emergency-section">
+                    <div class="emergency-card">
+                        <div class="emergency-icon">🚨</div>
+                        <div class="emergency-content">
+                            <h4>Medical Emergency?</h4>
+                            <p>For immediate assistance, call emergency services</p>
+                        </div>
+                        <a href="tel:112" class="btn-emergency">Call 112</a>
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="medical-disclaimer">
+                    <p><strong>⚠️ Important:</strong> This tool is for informational purposes only. Always consult a
+                        qualified healthcare professional for accurate diagnosis and treatment. In case of emergency,
+                        contact your local emergency services immediately.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by EfficientNet-B0 Deep Learning Model</p>
+            <p class="small-text">Model Accuracy: Educational purposes only</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
