@@ -53,6 +53,9 @@
 <body>
     <div class="container">
         <header>
+            <div class="header-nav">
+                <a href="/dashboard" class="dashboard-link" title="View Analytics Dashboard">📊 Dashboard</a>
+            </div>
             <h1>🏥 Skin Disease Classifier</h1>
             <p class="subtitle">AI-Powered Skin Condition Analysis</p>
         </header>
@@ -63,6 +66,50 @@
         </div>
 
         <div class="main-content">
+            <!-- Patient Information Section -->
+            <div class="patient-info-section">
+                <div class="section-toggle" id="patientInfoToggle">
+                    <h3>👤 Patient Information <span class="optional-tag">(Optional)</span></h3>
+                    <button class="toggle-btn" id="togglePatientForm">
+                        <span class="toggle-icon">▼</span>
+                    </button>
+                </div>
+                <div class="patient-form-container" id="patientFormContainer" style="display: none;">
+                    <p class="form-note">Fill in your details to save your diagnosis history</p>
+                    <div class="patient-form-grid">
+                        <div class="form-group">
+                            <label for="patientName">Full Name</label>
+                            <input type="text" id="patientName" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientAge">Age</label>
+                            <input type="number" id="patientAge" placeholder="Age" min="1" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientGender">Gender</label>
+                            <select id="patientGender">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientPhone">Phone Number</label>
+                            <input type="tel" id="patientPhone" placeholder="+91 XXXXXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientEmail">Email</label>
+                            <input type="email" id="patientEmail" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientCity">City</label>
+                            <input type="text" id="patientCity" placeholder="Your city">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Upload Section -->
             <div class="upload-section">
                 <div class="upload-options">

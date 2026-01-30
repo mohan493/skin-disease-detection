@@ -273,6 +273,21 @@ async function analyzeImage() {
         const formData = new FormData();
         formData.append('image', selectedFile);
 
+        // Add patient information if filled
+        const patientName = document.getElementById('patientName');
+        const patientAge = document.getElementById('patientAge');
+        const patientGender = document.getElementById('patientGender');
+        const patientPhone = document.getElementById('patientPhone');
+        const patientEmail = document.getElementById('patientEmail');
+        const patientCity = document.getElementById('patientCity');
+
+        if (patientName && patientName.value) formData.append('patient_name', patientName.value);
+        if (patientAge && patientAge.value) formData.append('patient_age', patientAge.value);
+        if (patientGender && patientGender.value) formData.append('patient_gender', patientGender.value);
+        if (patientPhone && patientPhone.value) formData.append('patient_phone', patientPhone.value);
+        if (patientEmail && patientEmail.value) formData.append('patient_email', patientEmail.value);
+        if (patientCity && patientCity.value) formData.append('patient_city', patientCity.value);
+
         // Send request with timeout
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 60000); // 60 second timeout
@@ -469,176 +484,6 @@ const locationPlaceholder = document.getElementById('locationPlaceholder');
 // Store user coordinates
 let userCoords = null;
 
-// Location-based healthcare database
-const healthcareDatabase = {
-    // Tumkur / Tumakuru data
-    'tumkur': {
-        city: 'Tumkur',
-        doctors: [
-            {
-                name: "Dr. Girish",
-                clinic: "Pushkar's Skin, Hair & Laser Clinic",
-                specialization: "Skin, Hair & Laser Specialist",
-                address: "MG Road, near Dwaraka Hotel, Tumkur",
-                phone: "+916302357523",
-                rating: "4.7",
-                reviews: "212 reviews"
-            },
-            {
-                name: "Dr. Abhishek G N",
-                clinic: "Atharva Medi-Skin Clinic",
-                specialization: "Dermatologist",
-                address: "JVR Complex, Opp Govt Jr College, Tumkur",
-                phone: "+919663961566",
-                rating: "4.8",
-                reviews: "11+ Years Exp"
-            },
-            {
-                name: "Dr. Somashekhar Y B",
-                clinic: "Savitha Skin Care Clinic",
-                specialization: "Senior Dermatologist",
-                address: "MG Rd, Opp. Krishna Theater, Tumkur",
-                phone: "+918162275962",
-                rating: "4.9",
-                reviews: "25+ Years Exp"
-            },
-            {
-                name: "Dr. Shamanth S",
-                clinic: "Shamanth Skin Clinic",
-                specialization: "Dermatologist & Cosmetologist",
-                address: "Horapet Main Rd, Near Gumchi Square",
-                phone: "+918071966820",
-                rating: "4.6",
-                reviews: "15+ Years Exp"
-            }
-        ],
-        hospitals: [
-            {
-                name: "Pushkar's Skin, Hair & Laser Clinic",
-                type: "Dermatology Clinic",
-                address: "MG Road, Near Dwaraka Hotel, Tumkur",
-                phone: "+91 63023 57523",
-                distance: "0.8 km",
-                rating: "4.7",
-                open: true
-            },
-            {
-                name: "Shridevi Hospital",
-                type: "Multi-Specialty Hospital",
-                address: "Near Ambedkar Bhavan, MG Road, Tumkur",
-                phone: "+91 816 227 3610",
-                distance: "1.2 km",
-                rating: "4.6",
-                open: true
-            },
-            {
-                name: "THS Superspeciality Hospital",
-                type: "Multi-Specialty Hospital",
-                address: "BH Road, Near Maruti Theater, Tumkur",
-                phone: "+91 99009 00080",
-                distance: "1.5 km",
-                rating: "4.7",
-                open: true
-            },
-            {
-                name: "Ninad Prithvi Super Speciality Hospital",
-                type: "Super Specialty Hospital",
-                address: "Behind Krishna Theater, MG Road",
-                phone: "+91 816 227 3990",
-                distance: "1.8 km",
-                rating: "4.7",
-                open: true
-            },
-            {
-                name: "Siddaganga Hospital & Research Centre",
-                type: "Multi-Specialty Hospital",
-                address: "Opp Siddaganga Boys High School, BH Road",
-                phone: "+91 816 260 2222",
-                distance: "2.0 km",
-                rating: "4.8",
-                open: true
-            },
-            {
-                name: "District Hospital Tumkur",
-                type: "Government Hospital",
-                address: "Ward No. 18, Bengaluru-Honnavar Rd",
-                phone: "+91 816 225 7404",
-                distance: "2.5 km",
-                rating: "4.3",
-                open: true
-            }
-        ]
-    },
-    // Bangalore data
-    'bangalore': {
-        city: 'Bangalore',
-        doctors: [
-            {
-                name: "Dr. Rasya Dixit",
-                clinic: "Dr. Dixit Cosmetic Dermatology",
-                specialization: "Cosmetic Dermatologist",
-                address: "Indiranagar, Bangalore",
-                phone: "+918025281919",
-                rating: "4.9",
-                reviews: "500+ reviews"
-            },
-            {
-                name: "Dr. Priya Puri",
-                clinic: "Kosmoderma Skin Clinic",
-                specialization: "Dermatologist & Cosmetologist",
-                address: "HSR Layout, Bangalore",
-                phone: "+918046801818",
-                rating: "4.8",
-                reviews: "350+ reviews"
-            },
-            {
-                name: "Dr. Rajdeep Mysore",
-                clinic: "Venkat Skin Clinic",
-                specialization: "Consultant Dermatologist",
-                address: "Jayanagar, Bangalore",
-                phone: "+918026534455",
-                rating: "4.7",
-                reviews: "20+ Years Exp"
-            }
-        ],
-        hospitals: [
-            {
-                name: "Manipal Hospital",
-                type: "Multi-Specialty Hospital",
-                address: "Old Airport Road, Bangalore",
-                phone: "+91 80 2502 4444",
-                distance: "3.5 km",
-                rating: "4.8",
-                open: true
-            },
-            {
-                name: "Apollo Hospital",
-                type: "Multi-Specialty Hospital",
-                address: "Bannerghatta Road, Bangalore",
-                phone: "+91 80 2630 4050",
-                distance: "5.2 km",
-                rating: "4.7",
-                open: true
-            },
-            {
-                name: "Fortis Hospital",
-                type: "Multi-Specialty Hospital",
-                address: "Cunningham Road, Bangalore",
-                phone: "+91 80 6621 4444",
-                distance: "4.0 km",
-                rating: "4.6",
-                open: true
-            }
-        ]
-    },
-    // Default/fallback
-    'default': {
-        city: 'Your Area',
-        doctors: [],
-        hospitals: []
-    }
-};
-
 // Event listeners
 if (detectLocationBtn) {
     detectLocationBtn.addEventListener('click', detectUserLocation);
@@ -648,7 +493,7 @@ if (refreshLocationBtn) {
     refreshLocationBtn.addEventListener('click', detectUserLocation);
 }
 
-// Main function to detect location and load healthcare data
+// Main function to detect location and load healthcare data from API
 async function detectUserLocation() {
     const btnIcon = detectLocationBtn.querySelector('.btn-icon');
     const btnText = detectLocationBtn.querySelector('.btn-text');
@@ -680,6 +525,8 @@ async function detectUserLocation() {
             longitude: position.coords.longitude
         };
 
+        console.log('GPS Coordinates:', userCoords.latitude, userCoords.longitude);
+
         // Get city name using reverse geocoding
         const cityData = await getCityFromCoordinates(userCoords.latitude, userCoords.longitude);
 
@@ -687,8 +534,8 @@ async function detectUserLocation() {
         detectedLocation.style.display = 'flex';
         locationName.textContent = cityData.displayName;
 
-        // Load healthcare data for this location
-        loadHealthcareData(cityData.cityKey, userCoords);
+        // Fetch healthcare data from Python backend API
+        await fetchHealthcareFromAPI(userCoords);
 
         // Update button
         btnIcon.style.display = 'inline';
@@ -719,6 +566,65 @@ async function detectUserLocation() {
     }
 }
 
+// Fetch healthcare data from Python backend API
+async function fetchHealthcareFromAPI(coords) {
+    try {
+        // Show loading state in hospitals section
+        locationPlaceholder.style.display = 'none';
+        hospitalsSection.style.display = 'block';
+        hospitalsList.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                <div class="loader" style="display: inline-block; margin-bottom: 10px;"></div>
+                <p style="color: #666;">Searching for nearby healthcare facilities...</p>
+            </div>
+        `;
+
+        // Call the Python backend API
+        const response = await fetch(`/api/hospitals/nearby?lat=${coords.latitude}&lon=${coords.longitude}`);
+
+        if (!response.ok) {
+            throw new Error(`Server error: ${response.status}`);
+        }
+
+        const hospitals = await response.json();
+
+        console.log('API Response:', hospitals);
+
+        if (hospitals.error) {
+            throw new Error(hospitals.error);
+        }
+
+        if (hospitals.length === 0) {
+            showNoDataMessage(coords);
+            return;
+        }
+
+        // Display the hospitals from API
+        displayHospitalsFromAPI(hospitals, coords);
+
+        // Hide doctors section as we're using API data now
+        doctorsSection.style.display = 'none';
+
+    } catch (error) {
+        console.error('Error fetching from API:', error);
+
+        // Show fallback message
+        hospitalsList.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                <div style="font-size: 3rem; margin-bottom: 15px;">⚠️</div>
+                <h4 style="color: #dc3545; margin-bottom: 10px;">Unable to fetch nearby hospitals</h4>
+                <p style="color: #666; margin-bottom: 20px;">${error.message}</p>
+                <a href="https://www.google.com/maps/search/hospital+near+me/@${coords.latitude},${coords.longitude},14z" 
+                   target="_blank" 
+                   class="btn-hospital-directions" 
+                   style="display: inline-flex; padding: 12px 25px; font-size: 1rem;">
+                    <span>🗺️</span> Find Hospitals on Google Maps
+                </a>
+            </div>
+        `;
+    }
+}
+
 // Get city name from coordinates using reverse geocoding
 async function getCityFromCoordinates(lat, lng) {
     try {
@@ -744,44 +650,20 @@ async function getCityFromCoordinates(lat, lng) {
 
         const state = data.address.state || '';
 
-        // Determine which database to use
-        let cityKey = 'default';
-        const cityLower = city.toLowerCase();
-
-        if (cityLower.includes('tumkur') || cityLower.includes('tumakuru')) {
-            cityKey = 'tumkur';
-        } else if (cityLower.includes('bangalore') || cityLower.includes('bengaluru')) {
-            cityKey = 'bangalore';
-        }
-
         return {
-            cityKey: cityKey,
             displayName: `${city}, ${state}`,
             rawCity: city
         };
 
     } catch (error) {
         console.error('Reverse geocoding failed:', error);
-
-        // Fallback: Check if coordinates are near known cities
-        // Tumkur approximate coordinates: 13.3379, 77.1173
-        // Bangalore approximate coordinates: 12.9716, 77.5946
-
-        const tumkurDist = calculateDistance(lat, lng, 13.3379, 77.1173);
-        const bangaloreDist = calculateDistance(lat, lng, 12.9716, 77.5946);
-
-        if (tumkurDist < 30) { // Within 30 km of Tumkur
-            return { cityKey: 'tumkur', displayName: 'Tumkur, Karnataka', rawCity: 'Tumkur' };
-        } else if (bangaloreDist < 40) { // Within 40 km of Bangalore
-            return { cityKey: 'bangalore', displayName: 'Bangalore, Karnataka', rawCity: 'Bangalore' };
-        }
-
-        return { cityKey: 'default', displayName: 'Your Location', rawCity: 'Unknown' };
+        return { displayName: 'Your Location', rawCity: 'Unknown' };
     }
 }
 
 // Calculate distance between two coordinates (in km)
 function calculateDistance(lat1, lon1, lat2, lon2) {
+    if (!lat1 || !lon1 || !lat2 || !lon2) return 0;
     const R = 6371; // Earth's radius in km
     const dLat = (lat2 - lat1) * Math.PI / 180;
     const dLon = (lon2 - lon1) * Math.PI / 180;
@@ -792,106 +674,62 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
     return R * c;
 }
 
-// Load and display healthcare data for the detected location
-function loadHealthcareData(cityKey, coords) {
-    const data = healthcareDatabase[cityKey] || healthcareDatabase['default'];
-
-    // Hide placeholder
-    locationPlaceholder.style.display = 'none';
-
-    // Display doctors
-    if (data.doctors.length > 0) {
-        displayDoctors(data.doctors, data.city);
-        doctorsSection.style.display = 'block';
-    } else {
-        doctorsSection.style.display = 'none';
-    }
-
-    // Display hospitals
-    if (data.hospitals.length > 0) {
-        displayHospitals(data.hospitals, coords);
-        hospitalsSection.style.display = 'block';
-    } else {
-        hospitalsSection.style.display = 'none';
-    }
-
-    // If no data available for this location
-    if (data.doctors.length === 0 && data.hospitals.length === 0) {
-        showNoDataMessage(coords);
-    }
-}
-
-// Display doctors dynamically
-function displayDoctors(doctors, city) {
-    doctorsGrid.innerHTML = '';
-
-    doctors.forEach((doctor, index) => {
-        const card = document.createElement('div');
-        card.className = 'doctor-card';
-        card.style.animationDelay = `${index * 0.1}s`;
-
-        card.innerHTML = `
-            <div class="doctor-avatar">
-                <span>👨‍⚕️</span>
-            </div>
-            <div class="doctor-info">
-                <h4>${doctor.name}</h4>
-                <p class="specialization">${doctor.specialization} - ${doctor.clinic}</p>
-                <p class="experience">${doctor.address}</p>
-                <div class="doctor-rating">
-                    <span class="stars">⭐⭐⭐⭐⭐</span>
-                    <span class="rating-text">${doctor.rating} (${doctor.reviews})</span>
-                </div>
-            </div>
-            <div class="doctor-actions">
-                <a href="tel:${doctor.phone}" class="btn-call">
-                    <span>📞</span> Call Now
-                </a>
-                <a href="https://wa.me/${doctor.phone.replace(/\+/g, '')}" target="_blank" class="btn-whatsapp">
-                    <span>💬</span> WhatsApp
-                </a>
-            </div>
-        `;
-
-        doctorsGrid.appendChild(card);
-    });
-}
-
-// Display hospitals dynamically
-function displayHospitals(hospitals, coords) {
+// Display hospitals from API response
+function displayHospitalsFromAPI(hospitals, coords) {
     hospitalsList.innerHTML = '';
 
-    // Calculate actual distances if we have coordinates
+    // Calculate distances and sort by distance
     const hospitalsWithDist = hospitals.map(h => {
-        // For now, use the predefined distances
-        return { ...h, calculatedDist: parseFloat(h.distance) };
-    }).sort((a, b) => a.calculatedDist - b.calculatedDist);
+        const dist = calculateDistance(
+            coords.latitude, coords.longitude,
+            parseFloat(h.lat), parseFloat(h.lon)
+        );
+        return { ...h, calculatedDist: dist };
+    }).sort((a, b) => {
+        // Sort dermatology first, then by distance
+        if (a.is_dermatology && !b.is_dermatology) return -1;
+        if (!a.is_dermatology && b.is_dermatology) return 1;
+        return a.calculatedDist - b.calculatedDist;
+    });
 
     hospitalsWithDist.forEach((hospital, index) => {
         const card = document.createElement('div');
         card.className = 'hospital-card';
-        card.style.animationDelay = `${index * 0.1}s`;
+        card.style.animationDelay = `${index * 0.05}s`;
 
         // Create Google Maps URL
-        const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(hospital.name + ' ' + hospital.address)}/@${coords.latitude},${coords.longitude},14z`;
+        const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(hospital.name)}/@${hospital.lat},${hospital.lon},16z`;
+
+        // Determine icon and styling based on type
+        const isDerma = hospital.is_dermatology;
+        const icon = isDerma ? '🩺' : '🏥';
+        const typeLabel = hospital.type || 'Medical Facility';
+        const distanceText = hospital.calculatedDist ? `${hospital.calculatedDist.toFixed(1)} km` : '';
+
+        // Phone handling
+        const phoneDisplay = hospital.phone || 'N/A';
+        const phoneLink = hospital.phone ? `tel:${hospital.phone.replace(/\s/g, '')}` : '#';
 
         card.innerHTML = `
             <div class="hospital-header">
-                <div class="hospital-icon">🏥</div>
+                <div class="hospital-icon" style="${isDerma ? 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);' : ''}">${icon}</div>
                 <div class="hospital-title">
                     <h4>${hospital.name}</h4>
-                    <p class="hospital-type">${hospital.type}</p>
+                    <p class="hospital-type">${typeLabel}</p>
                 </div>
             </div>
+            ${isDerma ? '<div style="background: linear-gradient(90deg, #667eea, #764ba2); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: inline-block; margin-bottom: 10px;">✨ Dermatology Specialist</div>' : ''}
             <div class="hospital-details">
-                <p><span>📍</span> ${hospital.address} • ${hospital.distance}</p>
-                <p><span>📞</span> ${hospital.phone}</p>
-                <p><span>⭐</span> ${hospital.rating} Rating ${hospital.open ? '• <span style="color: #28a745;">Open Now</span>' : '• <span style="color: #dc3545;">Closed</span>'}</p>
+                <p><span>📍</span> ${hospital.address} ${distanceText ? `• ${distanceText}` : ''}</p>
+                <p><span>📞</span> ${phoneDisplay}</p>
+                ${hospital.website ? `<p><span>🌐</span> <a href="${hospital.website}" target="_blank" style="color: #667eea;">Website</a></p>` : ''}
             </div>
             <div class="hospital-actions">
-                <a href="tel:${hospital.phone.replace(/\s/g, '')}" class="btn-hospital-call">
-                    <span>📞</span> Call
-                </a>
+                ${hospital.phone ? `
+                    <a href="${phoneLink}" class="btn-hospital-call">
+                        <span>📞</span> Call
+                    </a>
+                ` : ''}
                 <a href="${mapsUrl}" target="_blank" class="btn-hospital-directions">
                     <span>🗺️</span> Directions
                 </a>
@@ -901,36 +739,38 @@ function displayHospitals(hospitals, coords) {
         hospitalsList.appendChild(card);
     });
 
-    // Add tip at the end
+    // Add summary note
+    const dermaCount = hospitals.filter(h => h.is_dermatology).length;
     const note = document.createElement('div');
     note.className = 'hospitals-note';
     note.style.cssText = 'grid-column: 1 / -1; text-align: center; padding: 15px; color: #666; font-size: 0.9rem;';
-    note.innerHTML = '<p>💡 Tip: Call ahead to confirm availability and book an appointment</p>';
+    note.innerHTML = `
+        <p>Found <strong>${hospitals.length}</strong> medical facilities nearby ${dermaCount > 0 ? `(${dermaCount} dermatology specialists)` : ''}</p>
+        <p style="margin-top: 5px;">💡 Tip: Call ahead to confirm availability and book an appointment</p>
+    `;
     hospitalsList.appendChild(note);
 }
 
 // Show message when no data is available for the location
 function showNoDataMessage(coords) {
-    locationPlaceholder.style.display = 'block';
-    locationPlaceholder.innerHTML = `
-        <div class="placeholder-card">
-            <div class="placeholder-icon">🔍</div>
-            <h4>Healthcare Data Not Available for Your Area</h4>
-            <p>We don't have specific data for your location yet, but you can find nearby healthcare:</p>
-            <div style="margin-top: 20px;">
+    hospitalsSection.style.display = 'block';
+    hospitalsList.innerHTML = `
+        <div class="placeholder-card" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+            <div class="placeholder-icon" style="font-size: 4rem; margin-bottom: 20px;">🔍</div>
+            <h4 style="color: #333; margin-bottom: 10px;">No Medical Facilities Found Nearby</h4>
+            <p style="color: #666; margin-bottom: 20px;">We couldn't find hospitals in the immediate area. Try expanding your search:</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
                 <a href="https://www.google.com/maps/search/dermatologist+near+me/@${coords.latitude},${coords.longitude},14z" 
                    target="_blank" 
                    class="btn-hospital-directions" 
                    style="display: inline-flex; padding: 12px 25px; font-size: 1rem;">
-                    <span>🗺️</span> Find Dermatologists on Google Maps
+                    <span>🩺</span> Find Dermatologists
                 </a>
-            </div>
-            <div style="margin-top: 10px;">
                 <a href="https://www.google.com/maps/search/hospital+near+me/@${coords.latitude},${coords.longitude},14z" 
                    target="_blank" 
                    class="btn-hospital-call" 
                    style="display: inline-flex; padding: 12px 25px; font-size: 1rem;">
-                    <span>🏥</span> Find Hospitals on Google Maps
+                    <span>🏥</span> Find Hospitals
                 </a>
             </div>
         </div>
@@ -938,5 +778,33 @@ function showNoDataMessage(coords) {
 }
 
 // Log initialization
-console.log('Location-based healthcare finder initialized');
+console.log('Location-based healthcare finder initialized - Using API');
 
+// ===== PATIENT FORM TOGGLE =====
+const togglePatientFormBtn = document.getElementById('togglePatientForm');
+const patientFormContainer = document.getElementById('patientFormContainer');
+const patientInfoToggle = document.getElementById('patientInfoToggle');
+
+if (togglePatientFormBtn && patientFormContainer) {
+    // Toggle on button click
+    togglePatientFormBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        togglePatientForm();
+    });
+
+    // Toggle on section header click
+    if (patientInfoToggle) {
+        patientInfoToggle.addEventListener('click', togglePatientForm);
+    }
+}
+
+function togglePatientForm() {
+    const isVisible = patientFormContainer.style.display !== 'none';
+    patientFormContainer.style.display = isVisible ? 'none' : 'block';
+
+    if (togglePatientFormBtn) {
+        togglePatientFormBtn.classList.toggle('open', !isVisible);
+    }
+}
+
+console.log('Patient form toggle initialized');
